@@ -1,14 +1,39 @@
+import Image from "next/image"
 import { ArrowUpRight, Check, ImageIcon } from "lucide-react"
-import { categories, type Project } from "@/lib/projects"
+import { categories, screenshotCaptureDate, type Project } from "@/lib/projects"
 
 const labelFor = (id: string) => categories.find((c) => c.id === id)?.label ?? id
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="flex w-full flex-col overflow-hidden rounded-[20px] bg-card text-card-foreground">
+      {project.screenshot ? (
+        <figure className="m-2 flex flex-col overflow-hidden rounded-[14px] bg-forest">
+          <div className="flex items-center gap-1.5 px-3 py-2" aria-hidden="true">
+            <span className="size-2 rounded-full bg-foreground/25" />
+            <span className="size-2 rounded-full bg-foreground/25" />
+            <span className="size-2 rounded-full bg-foreground/25" />
+            <span className="ml-2 truncate rounded-full bg-background/40 px-3 py-0.5 text-xs text-muted-foreground">
+              {project.domain}
+            </span>
+          </div>
+          <div className="relative aspect-[16/10]">
+            <Image
+              src={project.screenshot.src}
+              alt={project.screenshot.alt}
+              fill
+              sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
+              className="object-cover object-top"
+            />
+          </div>
+          <figcaption className="px-3 py-2 text-xs text-muted-foreground">
+            Live homepage, captured {screenshotCaptureDate}
+          </figcaption>
+        </figure>
+      ) : (
       <div
         role="img"
-        aria-label={`Screenshot placeholder for ${project.name} — pending client approval`}
+        aria-label={`Screenshot placeholder for ${project.name}: ${project.domain ? "pending capture" : "private implementation, no public page"}`}
         className="relative m-2 flex aspect-[16/10] flex-col justify-between rounded-[14px] bg-forest p-4 text-foreground"
       >
         <div className="flex items-center gap-1.5" aria-hidden="true">
@@ -23,10 +48,11 @@ export function ProjectCard({ project }: { project: Project }) {
           <p className="font-serif text-3xl leading-none">{project.name}</p>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-foreground/30 px-2.5 py-1 text-xs text-muted-foreground">
             <ImageIcon className="size-3.5" />
-            Screenshot pending client approval
+            {project.domain ? "Screenshot pending capture" : "Private build, no public page"}
           </span>
         </div>
       </div>
+      )}
 
       <div className="flex flex-1 flex-col gap-5 px-6 pb-6 pt-4">
         <div className="flex flex-wrap gap-1.5">

@@ -17,7 +17,10 @@ export type Project = {
   summary: string
   scope: string[]
   metrics: string[]
+  screenshot?: { src: string; alt: string }
 }
+
+export const screenshotCaptureDate = "Dec 2026"
 
 export const projects: Project[] = [
   {
@@ -34,6 +37,10 @@ export const projects: Project[] = [
       "Inquiry-first UX: WhatsApp, call and form capture on every page",
     ],
     metrics: ["Organic inquiries", "Call & WhatsApp leads"],
+    screenshot: {
+      src: "/images/work/saferentacar.png",
+      alt: "Safe Rent A Car homepage: chauffeur hero with WhatsApp and Call buttons in the header and a Check Availability quote form",
+    },
   },
   {
     slug: "groom-drive",
@@ -49,6 +56,10 @@ export const projects: Project[] = [
       "Booking inquiry flow built around WhatsApp",
     ],
     metrics: ["Ranking keywords", "Booking inquiries"],
+    screenshot: {
+      src: "/images/work/groomdrive.png",
+      alt: "Groom Drive homepage: flower-decorated wedding sedan under the headline Not Just a Ride. A Grand Entrance, with Get a Quote and WhatsApp buttons",
+    },
   },
   {
     slug: "safe-pso-bouncer",
@@ -78,6 +89,10 @@ export const projects: Project[] = [
       "Rank Math schema, sitemaps and title templates",
     ],
     metrics: ["Indexed listings", "Organic sessions"],
+    screenshot: {
+      src: "/images/work/trustin.png",
+      alt: "TrustIn.in homepage: Discover Verified Local Businesses headline above a keyword, location and category search bar",
+    },
   },
   {
     slug: "prime-headline",
