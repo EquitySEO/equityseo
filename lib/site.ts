@@ -4,11 +4,10 @@ export const site = {
   tagline: "Search equity for Delhi NCR businesses",
   description:
     "EquitySEO builds compounding search equity for Delhi NCR businesses — technical SEO, local search and Google Business Profile, Google Ads, first-party tracking and conversion-focused web builds.",
-  email: "hello@equityseo.com",
-  // Placeholder contact numbers: replace with the verified business line before launch.
-  phoneDisplay: "+91 00000 00000",
-  phoneE164: "+910000000000",
-  whatsappNumber: "910000000000",
+  email: "info@equityseo.com",
+  phoneDisplay: "+91 89201 93378",
+  phoneE164: "+918920193378",
+  whatsappNumber: "918920193378",
 } as const
 
 export const cities = [
