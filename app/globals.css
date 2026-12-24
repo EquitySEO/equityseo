@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+:root {
+  --background: #090b0a;
+  --surface: #0d110f;
+  --forest: #0e2a1e;
+  --forest-raised: #133828;
+  --foreground: #f7f9f8;
+  --muted-foreground: #a7b2ad;
+  --border: rgb(247 249 248 / 0.12);
+  --card: #ffffff;
+  --card-muted: #f7f9f8;
+  --card-foreground: #090b0a;
+  --card-muted-foreground: #4a5550;
+  --card-border: rgb(9 11 10 / 0.1);
+  --whatsapp: #25d366;
+  --whatsapp-hover: #1fb855;
+  --whatsapp-foreground: #090b0a;
+  --radius: 1rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-forest: var(--forest);
+  --color-forest-raised: var(--forest-raised);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-card-muted: var(--card-muted);
+  --color-card-foreground: var(--card-foreground);
+  --color-card-muted-foreground: var(--card-muted-foreground);
+  --color-card-border: var(--card-border);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-hover: var(--whatsapp-hover);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  ::selection {
+    background: var(--whatsapp);
+    color: var(--whatsapp-foreground);
+  }
+  :focus-visible {
+    outline: 2px solid var(--whatsapp);
+    outline-offset: 3px;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rise {
+    animation: none;
+  }
+}
